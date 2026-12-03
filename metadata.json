@@ -1,0 +1,10 @@
+{
+  "name": "Quran Kita",
+  "description": "Quran Kita oleh Dedi Andriana — Ensiklopedia digital Al-Qur’an berbahasa Indonesia lengkap dengan 114 surah, 30 juz, terjemahan Kemenag RI, tafsir, qari anak & wanita, audio background play, kuis hafalan, AI Explorer, dan jadwal salat.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

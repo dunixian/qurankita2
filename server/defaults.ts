@@ -1,0 +1,96 @@
+import type { GlobalSettings } from './types.ts';
+
+export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
+  app_name: 'Al-Qur’an Indonesia',
+  app_tagline: 'Ensiklopedia Al-Qur’an, Mushaf Digital Kemenag RI & AI Explorer',
+  app_description:
+    'Ensiklopedia digital Al-Qur’an berbahasa Indonesia dengan 114 surah, 30 juz, tafsir Kemenag RI, kisah 25 nabi, sains, perkara gaib, AI Explorer, jadwal salat, dan arah kiblat.',
+  logo_url: '',
+  favicon_url: '',
+  primary_color: '#0F5132',
+  default_theme: 'light',
+  default_language: 'id-ID',
+  default_location_name: 'Pandeglang, Banten, Indonesia',
+  default_latitude: -6.3084,
+  default_longitude: 106.1066,
+  default_timezone: 'Asia/Jakarta',
+  navigation_config: [
+    { id: 'home', label: 'Beranda', path: '/', enabled: true },
+    { id: 'quran', label: 'Al-Qur’an', path: '/quran', enabled: true },
+    { id: 'jelajah', label: 'Jelajah', path: '/jelajah', enabled: true },
+    { id: 'explorer', label: 'AI Explorer', path: '/explorer', enabled: true },
+    { id: 'prayer', label: 'Jadwal Salat', path: '/jadwal-salat', enabled: true },
+  ],
+  features_enabled: {
+    quran: true,
+    tafsir: true,
+    doa: true,
+    hafalan: true,
+    prayer_times: true,
+    qibla: true,
+    audio_player: true,
+    announcements: true,
+    jelajah: true,
+    ai_explorer: true,
+    tajwid: true,
+  },
+  home_config: {
+    hero_title: 'Ensiklopedia Agung Al-Qur’an & Penjelajah Wahyu',
+    hero_subtitle:
+      'Mushaf digital berbahasa Indonesia dengan naskah Arab terjaga, terjemahan Kementerian Agama RI, tafsir, ensiklopedia 8 cabang pengetahuan Al-Qur’an, AI Explorer, serta jadwal salat.',
+    show_daily_ayah: true,
+    daily_ayah_surah: 2,
+    daily_ayah_number: 286,
+    show_prayer_banner: true,
+  },
+  audio_config: {
+    default_reciter_id: '05',
+    default_reciter_name: 'Misyari Rasyid Al-Afasi',
+    default_play_mode: 'ayat',
+    autoplay_next: true,
+  },
+  verse_display_config: {
+    show_latin_default: true,
+    show_translation_default: true,
+    default_arabic_size: 'md',
+    translation_source: 'Kementerian Agama RI',
+  },
+  footer_info: {
+    organization_name: 'Lembaga Kajian & Mushaf Digital Nusantara',
+    contact_email: 'kontak@alquran-indonesia.id',
+    address: 'Pandeglang, Banten, Indonesia',
+    copyright_text: '© 2026 Al-Qur’an Indonesia. Seluruh hak cipta dilindungi.',
+  },
+  seo_metadata: {
+    meta_title: 'Al-Qur’an Indonesia — Ensiklopedia Al-Qur’an, Mushaf & AI Explorer',
+    meta_description:
+      'Baca Al-Qur’an 114 surah dan 30 juz, jelajahi ensiklopedia kisah nabi, sains, perkara gaib, tafsir Kemenag RI, AI Explorer, serta jadwal salat Indonesia.',
+    og_title: 'Al-Qur’an Indonesia — Ensiklopedia Agung Al-Qur’an & AI Explorer',
+    og_description:
+      'Pusat pengetahuan Al-Qur’an berbahasa Indonesia lengkap dengan terjemahan resmi, tafsir, ensiklopedia tematik, audio murottal, dan AI Explorer.',
+  },
+  config_version: 2,
+  updated_at: new Date().toISOString(),
+};
+
+export const SETTING_TYPES: Record<keyof Omit<GlobalSettings, 'config_version' | 'updated_at'>, 'string' | 'number' | 'json'> = {
+  app_name: 'string',
+  app_tagline: 'string',
+  app_description: 'string',
+  logo_url: 'string',
+  favicon_url: 'string',
+  primary_color: 'string',
+  default_theme: 'string',
+  default_language: 'string',
+  default_location_name: 'string',
+  default_latitude: 'number',
+  default_longitude: 'number',
+  default_timezone: 'string',
+  navigation_config: 'json',
+  features_enabled: 'json',
+  home_config: 'json',
+  audio_config: 'json',
+  verse_display_config: 'json',
+  footer_info: 'json',
+  seo_metadata: 'json',
+};

@@ -1,0 +1,47 @@
+# Konfigurasi Apache cPanel untuk Aplikasi Al-Qur'an Indonesia (SPA + Keamanan)
+# Mendukung instalasi di domain utama (public_html/) maupun subfolder (misalnya public_html/alquran/)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Lindungi file sensitif & direktori backend/konfigurasi
+  RewriteRule ^(\.env|\.git|database|server|data|node_modules|config) - [F,L]
+
+  # Teruskan request API ke backend PHP di folder yang sama (root maupun subfolder)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+  # Pastikan file aset Vite & gambar tetap resolusi normal meskipun refresh terjadi pada sub-rute SPA
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?:.+/)?(assets/.+)$ $1 [L]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?:.+/)?(src/assets/.+)$ $1 [L]
+
+  # Jangan rewrite file atau direktori fisik yang ada
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Semua route SPA (/quran, /jelajah, /explorer, /juz, /tajwid, /tafsir, /jadwal-salat, /pengaturan) ke index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Blokir akses langsung ke file konfigurasi, SQL, log, atau database
+<FilesMatch "\.(env|sql|db|sqlite|log|lock|json|ts|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Header keamanan standar
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Permissions-Policy "geolocation=(self)"
+</IfModule>
